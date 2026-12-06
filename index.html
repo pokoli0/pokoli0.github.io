@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portafolio | Paula Sierra</title>
+  <!-- Fuentes -->
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Inter:wght@400;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#" class="logo">Paula<span>.gamedev</span></a>
+      <nav class="nav-links">
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#stack">Tech Stack</a>
+        <a href="#contacto">Contacto</a>
+        <button id="theme-toggle" aria-label="Cambiar tema">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Sección Principal -->
+    <section id="sobre-mi" class="hero container">
+      <span class="badge">Buscando prácticas</span>
+      <h1>Hola, soy <span class="highlight">Paula</span>.<br>Desarrolladora software.</h1>
+      <p class="subtitle">
+        Desde pequeña no me podía separar del ordenador, y hoy, puedo decir que estoy acabando Desarrollo de Videojuegos en la UCM.
+      </p>
+      <p class="subtitle">
+        Me especializo en C++, C# y Unity, y tengo muchísimas ganas de empezar mi etapa laboral. ¡Echa un vistazo y ya me dices! ;)
+      </p>
+      <div class="hero-buttons">
+        <a href="#proyectos" class="btn btn-primary">Ver proyectos</a>
+        <a href="CV_Paula_Sierra.pdf" target="_blank" download class="btn btn-secondary">Descargar CV</a>
+        <a href="https://github.com/pokoli0" target="_blank" class="btn btn-secondary">GitHub</a>
+      </div>
+    </section>
+
+    <!-- Sección de Proyectos -->
+    <section id="proyectos" class="projects container">
+      <div class="projects-header">
+        <h2 class="section-title">Mis proyectos</h2>
+        <div class="scroll-controls">
+          <button id="scroll-left" class="scroll-btn" aria-label="Anterior">◀</button>
+          <button id="scroll-right" class="scroll-btn" aria-label="Siguiente">▶</button>
+        </div>
+      </div>
+      
+      <div class="grid-proyectos" id="projects-carousel">
+        <!-- Proyecto 1: Mayo 2026 -->
+        <article class="card">
+          <div class="card-image">
+            <img src="img/andyvalidator.png" alt="Captura de Andy Validator">
+          </div>
+          <div class="card-body">
+            <div class="card-header">
+              <span class="project-date">Mayo 2026</span>
+              <h3>Andy Validator</h3>
+              <div class="tags">
+                <span>C++</span>
+                <span>OpenGL</span>
+              </div>
+            </div>
+            <p>Software de validación automática de modelos 3D (.FBX) orientado a pipelines de desarrollo de videojuegos.</p>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com/itsJ1mbo/Andy-Validator" target="_blank">Código ↗</a>
+          </div>
+        </article>
+
+        <!-- Proyecto 2: Enero 2026 -->
+        <article class="card">
+          <div class="card-image">
+            <img src="img/candelabros.png" alt="Captura de Candela Bros">
+          </div>
+          <div class="card-body">
+            <div class="card-header">
+              <span class="project-date">Enero 2026</span>
+              <h3>Candela Bros</h3>
+              <div class="tags">
+                <span>Unity</span>
+                <span>C#</span>
+              </div>
+            </div>
+            <p>Videojuego cooperativo de aventuras y puzles desarrollado en 48 horas con el equipo Nekomandy para la Global Game Jam 2026.</p>
+          </div>
+          <div class="card-links">
+            <a href="https://jesuggc.itch.io/candela-bros" target="_blank">Itch.io ↗</a>
+          </div>
+        </article>
+
+        <!-- Proyecto 3: Junio 2025 -->
+        <article class="card">
+          <div class="card-image">
+            <img src="img/andygolf.png" alt="Captura de Andy Golf">
+          </div>
+          <div class="card-body">
+            <div class="card-header">
+              <span class="project-date">Junio 2025</span>
+              <h3>Andy Engine</h3>
+              <div class="tags">
+                <span>C++</span>
+                <span>NVIDIA PhysX</span>
+                <span>Ogre 3D</span>
+                <span>SDL3</span>
+                <span>FMOD</span>
+              </div>
+            </div>
+            <p>Desarrollo de la arquitectura de un motor de videojuegos 3D desde cero en C++ dentro de un equipo de 11 desarrolladores.</p>
+          </div>
+          <div class="card-links">
+            <a href="https://proyecto3-fdi-ucm.github.io/2425-Grupo01-AndyEngine/" target="_blank">Documentación ↗</a>
+          </div>
+        </article>
+
+        <!-- Proyecto 4: Enero 2025 -->
+        <article class="card">
+          <div class="card-image">
+            <img src="img/technopoopy.png" alt="Captura de TechnoPoopy">
+          </div>
+          <div class="card-body">
+            <div class="card-header">
+              <span class="project-date">Enero 2025</span>
+              <h3>Techno Poopy</h3>
+              <div class="tags">
+                <span>Unity</span>
+                <span>C#</span>
+              </div>
+            </div>
+            <p>Shooter de acción y supervivencia en primera persona (3D), para la Global Game Jam 2025. El proyecto fue seleccionado como Finalista de la edición.</p>
+          </div>
+          <div class="card-links">
+            <a href="https://danzhu26.itch.io/techno-poopy" target="_blank">Itch.io ↗</a>
+          </div>
+        </article>
+
+        <!-- Proyecto 5: Mayo 2024 -->
+        <article class="card">
+          <div class="card-image">
+            <img src="img/hollenhaus.png" alt="Captura de Hollen Haus">
+          </div>
+          <div class="card-body">
+            <div class="card-header">
+              <span class="project-date">Mayo 2024</span>
+              <h3>Höllen Haus</h3>
+              <div class="tags">
+                <span>C++</span>
+                <span>SDL</span>
+              </div>
+            </div>
+            <p>Videojuego 2D creado desde cero sin motor comercial, gestionando renderizado, controles y lógica en C++ puro.</p>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com/UCM-FDI-DISIA/LoreIpsum/tree/main" target="_blank">Código ↗</a>
+            <a href="https://ucm-fdi-disia.github.io/LoreIpsum/" target="_blank">Página web ↗</a>
+          </div>
+        </article>
+
+        <!-- Proyecto 6: Marzo 2024 -->
+        <article class="card">
+          <div class="card-image">
+            <img src="img/throughtheecho.png" alt="Captura de Through the Echo">
+          </div>
+          <div class="card-body">
+            <div class="card-header">
+              <span class="project-date">Marzo 2024</span>
+              <h3>Through the Echo</h3>
+              <div class="tags">
+                <span>Unity</span>
+                <span>C#</span>
+              </div>
+            </div>
+            <p>Videojuego narrativo y psicológico en primera persona, desarrollado durante la ComJamOn 2024 en un equipo de 4 personas.</p>
+          </div>
+          <div class="card-links">
+            <a href="https://jesuggc.itch.io/throughtheecho" target="_blank">Itch.io ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Sección de Tech Stack -->
+    <section id="stack" class="stack-section container">
+      <h2 class="section-title">Tech Stack</h2>
+      
+      <div class="stack-grid">
+        <!-- Categoría 1 -->
+        <div class="stack-card">
+          <h3>Lenguajes y Motores</h3>
+          <div class="stack-pills">
+            <span class="pill highlight-pill">C++</span>
+            <span class="pill highlight-pill">C#</span>
+            <span class="pill highlight-pill">Unity 3D/2D</span>
+            <span class="pill">Java</span>
+            <span class="pill">JavaScript</span>
+            <span class="pill">Unreal Engine</span>
+            <span class="pill">HTML / CSS</span>
+          </div>
+        </div>
+
+        <!-- Categoría 2 -->
+        <div class="stack-card">
+          <h3>Librerías y APIs</h3>
+          <div class="stack-pills">
+            <span class="pill">OpenGL</span>
+            <span class="pill">Ogre 3D</span>
+            <span class="pill">SDL / SDL3</span>
+            <span class="pill">NVIDIA PhysX</span>
+            <span class="pill">FMOD</span>
+            <span class="pill">Autodesk FBX SDK</span>
+            <span class="pill">Dear ImGui</span>
+            <span class="pill">Phaser</span>
+            <span class="pill">Vuforia SDK</span>
+          </div>
+        </div>
+
+        <!-- Categoría 3 -->
+        <div class="stack-card">
+          <h3>Herramientas y Plataformas</h3>
+          <div class="stack-pills">
+            <span class="pill">GitHub</span>
+            <span class="pill">Visual Studio</span>
+            <span class="pill">VS Code</span>
+            <span class="pill">PS5</span>
+            <span class="pill">Android Studio</span>
+            <span class="pill">Blender</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contacto" class="footer">
+    <div class="container footer-content">
+      <h2>Contacta conmigo :)</h2>
+      <p>Estoy disponible y con ganas de empezar a aportar.</p>
+      <a href="mailto:paulasierraluque@gmail.com" class="btn btn-primary">Envíame un correo</a>
+      <div class="social-links">
+        <a href="https://www.linkedin.com/in/paula-sierra-luque/" target="_blank">LinkedIn</a>
+        <a href="https://github.com/pokoli0" target="_blank">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
