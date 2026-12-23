@@ -6,9 +6,20 @@
   <title>Portafolio | Paula Sierra</title>
   <!-- Fuentes -->
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Inter:wght@400;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <!-- Iconos de tecnologías (Devicon) -->
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+  <!-- Barra lateral de XP -->
+  <aside class="xp-sidebar" aria-hidden="true">
+    <span class="xp-level" id="xp-level">LVL 1</span>
+    <div class="xp-track">
+      <div class="xp-fill" id="xp-fill"></div>
+    </div>
+    <span class="xp-percent" id="xp-percent">0%</span>
+  </aside>
 
   <header class="navbar">
     <div class="container nav-content">
@@ -16,6 +27,7 @@
       <nav class="nav-links">
         <a href="#sobre-mi">Sobre mí</a>
         <a href="#proyectos">Proyectos</a>
+        <a href="#conocimientos">Áreas</a>
         <a href="#stack">Tech Stack</a>
         <a href="#contacto">Contacto</a>
         <button id="theme-toggle" aria-label="Cambiar tema">🌙</button>
@@ -119,7 +131,7 @@
           </div>
         </article>
 
-                <!-- Proyecto 3: Mayo 2025 -->
+        <!-- Proyecto 4: Mayo 2025 -->
         <article class="card">
           <div class="card-image">
             <img src="img/bowlingVR.png" alt="Captura de Bowling VR">
@@ -138,11 +150,11 @@
             <p>Videojuego en realidad virtual, para Meta Quest 2.</p>
           </div>
           <div class="card-links">
-        <a href="docs/Memoria - Bowling Chamartin.pdf" target="_blank">Memoria ↗</a>
+            <a href="docs/Memoria - Bowling Chamartin.pdf" target="_blank">Memoria ↗</a>
           </div>
         </article>
 
-        <!-- Proyecto 4: Enero 2025 -->
+        <!-- Proyecto 5: Enero 2025 -->
         <article class="card">
           <div class="card-image">
             <img src="img/technopoopy.png" alt="Captura de TechnoPoopy">
@@ -163,7 +175,7 @@
           </div>
         </article>
 
-        <!-- Proyecto 5: Mayo 2024 -->
+        <!-- Proyecto 6: Mayo 2024 -->
         <article class="card">
           <div class="card-image">
             <img src="img/hollenhaus.png" alt="Captura de Hollen Haus">
@@ -185,7 +197,7 @@
           </div>
         </article>
 
-        <!-- Proyecto 6: Marzo 2024 -->
+        <!-- Proyecto 7: Marzo 2024 -->
         <article class="card">
           <div class="card-image">
             <img src="img/throughtheecho.png" alt="Captura de Through the Echo">
@@ -208,38 +220,147 @@
       </div>
     </section>
 
+    <!-- NUEVA SECCIÓN: Áreas de conocimiento en tarjetas -->
+    <section id="conocimientos" class="knowledge-section container">
+      <h2 class="section-title">Qué he trabajado en la carrera</h2>
+      <p class="section-subtitle">Resumen de las áreas técnicas vistas en el Grado en Desarrollo de Videojuegos (UCM) y optativas.</p>
+
+      <div class="knowledge-grid">
+        <article class="knowledge-card">
+          <span class="knowledge-label">01 // Motores</span>
+          <h3>Arquitectura y Patrones</h3>
+          <p>POO avanzada en C++, arquitecturas basadas en componentes y eventos, patrones de diseño, gestión de escenas y bucle principal.</p>
+        </article>
+
+        <article class="knowledge-card">
+          <span class="knowledge-label">02 // Gráficos</span>
+          <h3>Render y Shaders</h3>
+          <p>Pipeline gráfico en OpenGL, shaders de vértices y fragmentos en GLSL, grafo de escena, estructuras espaciales, iluminación y texturizado.</p>
+        </article>
+
+        <article class="knowledge-card">
+          <span class="knowledge-label">03 // Física</span>
+          <h3>Simulación Física</h3>
+          <p>Sistemas de partículas, sólido rígido (6 DOF), detección y respuesta a colisiones, integración numérica, ragdolls y telas/fluidos.</p>
+        </article>
+
+        <article class="knowledge-card">
+          <span class="knowledge-label">04 // IA y Datos</span>
+          <h3>IA y Machine Learning</h3>
+          <p>Pathfinding (A*), máquinas de estados, árboles de comportamiento, steering, flocking y modelos de ML (regresión, redes neuronales, SVM).</p>
+        </article>
+
+        <article class="knowledge-card">
+          <span class="knowledge-label">05 // Sistemas</span>
+          <h3>Redes y Ciberseguridad</h3>
+          <p>Sockets Berkeley (TCP/UDP), arquitecturas cliente-servidor y P2P, serialización, análisis de tráfico con Wireshark y bases de seguridad.</p>
+        </article>
+
+        <article class="knowledge-card">
+          <span class="knowledge-label">06 // Bajo Nivel</span>
+          <h3>SO, Concurrencia y Consolas</h3>
+          <p>Multihilo con POSIX Threads, sincronización, jerarquía de memoria/caché, ensamblador ARM, scripting Bash y desarrollo en consola (PS5).</p>
+        </article>
+
+        <article class="knowledge-card">
+          <span class="knowledge-label">07 // XR y Móviles</span>
+          <h3>VR / AR y Android</h3>
+          <p>Prototipado interactivo en realidad virtual y aumentada (Meta Quest 2, Vuforia SDK), sensores móviles y desarrollo nativo con SDK/NDK y JNI.</p>
+        </article>
+
+        <article class="knowledge-card">
+          <span class="knowledge-label">08 // Producción</span>
+          <h3>Algoritmia, Audio y QA</h3>
+          <p>Estructuras de datos y complejidad, espacialización de audio 3D, metodologías ágiles (Scrum), UI/UX, accesibilidad, testing y analíticas.</p>
+        </article>
+      </div>
+    </section>
+
     <!-- Sección de Tech Stack -->
     <section id="stack" class="stack-section container">
       <h2 class="section-title">Tech Stack</h2>
-      
+      <!-- Carrusel animado infinito -->
+      <div class="marquee" aria-label="Iconos de tecnologías">
+        <div class="marquee-track">
+          <!-- Vuelta 1 -->
+          <div class="marquee-item"><i class="devicon-cplusplus-plain colored"></i><span>C++</span></div>
+          <div class="marquee-item"><i class="devicon-csharp-plain colored"></i><span>C#</span></div>
+          <div class="marquee-item"><i class="devicon-unity-plain"></i><span>Unity</span></div>
+          <div class="marquee-item"><i class="devicon-unrealengine-original"></i><span>Unreal 5</span></div>
+          <div class="marquee-item"><i class="devicon-c-plain colored"></i><span>C</span></div>
+          <div class="marquee-item"><i class="devicon-java-plain colored"></i><span>Java</span></div>
+          <div class="marquee-item"><i class="devicon-python-plain colored"></i><span>Python</span></div>
+          <div class="marquee-item"><i class="devicon-javascript-plain colored"></i><span>JavaScript</span></div>
+          <div class="marquee-item"><i class="devicon-opengl-plain colored"></i><span>OpenGL</span></div>
+          <div class="marquee-item"><i class="devicon-html5-plain colored"></i><span>HTML5</span></div>
+          <div class="marquee-item"><i class="devicon-css3-plain colored"></i><span>CSS3</span></div>
+          <div class="marquee-item"><i class="devicon-androidstudio-plain colored"></i><span>Android Studio</span></div>
+          <div class="marquee-item"><i class="devicon-visualstudio-plain colored"></i><span>Visual Studio</span></div>
+          <div class="marquee-item"><i class="devicon-vscode-plain colored"></i><span>VS Code</span></div>
+          <div class="marquee-item"><i class="devicon-git-plain colored"></i><span>Git</span></div>
+          <div class="marquee-item"><i class="devicon-github-original"></i><span>GitHub</span></div>
+          <div class="marquee-item"><i class="devicon-linux-plain"></i><span>Linux</span></div>
+          <div class="marquee-item"><i class="devicon-blender-original colored"></i><span>Blender</span></div>
+
+          <!-- Vuelta 2 (duplicada para efecto infinito) -->
+          <div class="marquee-item" aria-hidden="true"><i class="devicon-cplusplus-plain colored"></i><span>C++</span></div>
+          <div class="marquee-item" aria-hidden="true"><i class="devicon-csharp-plain colored"></i><span>C#</span></div>
+          <div class="marquee-item" aria-hidden="true"><i class="devicon-unity-plain"></i><span>Unity</span></div>
+          <div class="marquee-item" aria-hidden="true"><i class="devicon-unrealengine-original"></i><span>Unreal 5</span></div>
+          <div class="marquee-item" aria-hidden="true"><i class="devicon-c-plain colored"></i><span>C</span></div>
+          <div class="marquee-item" aria-hidden="true"><i class="devicon-java-plain colored"></i><span>Java</span></div>
+          <div class="marquee-item" aria-hidden="true"><i class="devicon-python-plain colored"></i><span>Python</span></div>
+          <div class="marquee-item" aria-hidden="true"><i class="devicon-javascript-plain colored"></i><span>JavaScript</span></div>
+          <div class="marquee-item" aria-hidden="true"><i class="devicon-opengl-plain colored"></i><span>OpenGL</span></div>
+          <div class="marquee-item" aria-hidden="true"><i class="devicon-html5-plain colored"></i><span>HTML5</span></div>
+          <div class="marquee-item" aria-hidden="true"><i class="devicon-css3-plain colored"></i><span>CSS3</span></div>
+          <div class="marquee-item" aria-hidden="true"><i class="devicon-androidstudio-plain colored"></i><span>Android Studio</span></div>
+          <div class="marquee-item" aria-hidden="true"><i class="devicon-visualstudio-plain colored"></i><span>Visual Studio</span></div>
+          <div class="marquee-item" aria-hidden="true"><i class="devicon-vscode-plain colored"></i><span>VS Code</span></div>
+          <div class="marquee-item" aria-hidden="true"><i class="devicon-git-plain colored"></i><span>Git</span></div>
+          <div class="marquee-item" aria-hidden="true"><i class="devicon-github-original"></i><span>GitHub</span></div>
+          <div class="marquee-item" aria-hidden="true"><i class="devicon-linux-plain"></i><span>Linux</span></div>
+          <div class="marquee-item" aria-hidden="true"><i class="devicon-blender-original colored"></i><span>Blender</span></div>
+        </div>
+      </div>
       <div class="stack-grid">
         <!-- Categoría 1 -->
         <div class="stack-card">
           <h3>Lenguajes y Motores</h3>
           <div class="stack-pills">
-            <span class="pill highlight-pill">C++</span>
-            <span class="pill highlight-pill">C#</span>
-            <span class="pill highlight-pill">Unity 3D/2D</span>
-            <span class="pill">Java</span>
+            <span class="pill highlight-pill" data-tooltip="Mi lenguaje principal. Con el que he montado desde mi motor 3D hasta herramientas de pipeline.">C++</span>
+            <span class="pill highlight-pill" data-tooltip="Lo he usado muchísimo en Unity, jams y proyectos rápidos. Me siento súper cómoda aquí.">C#</span>
+            <span class="pill highlight-pill" data-tooltip="El motor que más he exprimido en la carrera, tanto en 2D, 3D como en VR.">Unity 3D/2D</span>
+            <span class="pill">C</span>
+            <span class="pill" data-tooltip="El primer lenguaje que aprendí.">Java</span>
+            <span class="pill">Python</span>
             <span class="pill">JavaScript</span>
-            <span class="pill">Unreal Engine</span>
-            <span class="pill">HTML / CSS</span>
+            <span class="pill" data-tooltip="Mi primer juego en C++ puro sin motor comercial (Höllen Haus).">GLSL</span>
+            <span class="pill">Unreal Engine 5</span>
+            <span class="pill">HTML5 / CSS</span>
+            <span class="pill">Bash</span>
+            <span class="pill">ARM Assembly</span>
           </div>
         </div>
 
         <!-- Categoría 2 -->
         <div class="stack-card">
-          <h3>Librerías y APIs</h3>
+          <h3>Librerías, SDKs y APIs</h3>
           <div class="stack-pills">
-            <span class="pill">OpenGL</span>
-            <span class="pill">Ogre 3D</span>
-            <span class="pill">SDL / SDL3</span>
-            <span class="pill">NVIDIA PhysX</span>
-            <span class="pill">FMOD</span>
-            <span class="pill">Autodesk FBX SDK</span>
+            <span class="pill" data-tooltip="Aquí toqué shaders, el pipeline gráfico y lo usé en Andy Validator.">OpenGL</span>
+            <span class="pill" data-tooltip="Lo he integrado en mi motor propio. También he hecho prácticas más pequeñas.">Ogre 3D</span>
+            <span class="pill" data-tooltip="Mi primer juego en C++ puro sin motor comercial (Höllen Haus).">SDL / SDL3</span>
+            <span class="pill" data-tooltip="Lo usé para la física de Andy Engine y los juegos que montamos encima.">NVIDIA PhysX</span>
+            <span class="pill" data-tooltip="Integración de audio en el motor 3D. También mejoramos el sonido de mi videojuego, TechnoPoopy.">FMOD</span>
+            <span class="pill" data-tooltip="Lo he utilizado en Andy Validator.">Autodesk FBX SDK</span>
             <span class="pill">Dear ImGui</span>
-            <span class="pill">Phaser</span>
-            <span class="pill">Vuforia SDK</span>
+            <span class="pill" data-tooltip="He hecho juegos en 2D, y estoy haciendo mi TFG con este framework.">Phaser</span>
+            <span class="pill" data-tooltip="Pruebas con realidad aumentada en un juego de móvil.">Vuforia SDK</span>
+            <span class="pill">Android SDK / NDK</span>
+            <span class="pill">JNI</span>
+            <span class="pill">POSIX Threads</span>
+            <span class="pill">Berkeley Sockets</span>
+            <span class="pill">HTML5 Canvas</span>
           </div>
         </div>
 
@@ -247,12 +368,15 @@
         <div class="stack-card">
           <h3>Herramientas y Plataformas</h3>
           <div class="stack-pills">
-            <span class="pill">GitHub</span>
+            <span class="pill">Git / GitHub</span>
             <span class="pill">Visual Studio</span>
             <span class="pill">VS Code</span>
-            <span class="pill">PS5</span>
+            <span class="pill" data-tooltip="Desarrollo en kit de consola durante 4º de carrera.">PS5</span>
+            <span class="pill">Meta Quest 2</span>
             <span class="pill">Android Studio</span>
-            <span class="pill">Blender</span>
+            <span class="pill" data-tooltip="Programación en C para threads, procesos, y más.">Linux</span>
+            <span class="pill" data-tooltip="Análisis de tráfico y paquetes para la optativa de ciberseguridad.">Wireshark</span>
+            <span class="pill" data-tooltip="Modelos y animaciones 3D, exportados como FBX para algún juego.">Blender</span>
           </div>
         </div>
       </div>
@@ -271,6 +395,25 @@
     </div>
   </footer>
 
+<!-- Botón y panel de Modo Debug -->
+  <button id="debug-toggle" class="debug-toggle" aria-label="Activar modo debug" title="Activar/desactivar modo debug">
+    &lt;/&gt; DEBUG: OFF
+  </button>
+
+  <div id="debug-hud" class="debug-hud" hidden aria-hidden="true">
+    <div class="debug-row"><span>FPS</span><strong id="debug-fps">60</strong></div>
+    <div class="debug-row"><span>MOUSE</span><strong id="debug-mouse">X: 0 | Y: 0</strong></div>
+    <div class="debug-row"><span>VIEW</span><strong id="debug-viewport">0 × 0</strong></div>
+  </div>
+
+
+  <div id="rpg-tooltip" class="rpg-tooltip" role="tooltip" hidden aria-hidden="true">
+  <span class="rpg-tooltip-title" id="rpg-tooltip-title"></span>
+  <p class="rpg-tooltip-text"><span id="rpg-tooltip-text"></span><span class="rpg-cursor">▌</span></p>
+  </div>
+
+
   <script src="script.js"></script>
+  
 </body>
 </html>

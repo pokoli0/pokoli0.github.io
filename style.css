@@ -49,9 +49,9 @@ body {
 }
 
 .container {
-  max-width: 1000px;
+  max-width: 1320px;
   margin: 0 auto;
-  padding: 0 1.5rem;
+  padding: 0 2rem;
 }
 
 /* Barra de navegación */
@@ -450,9 +450,362 @@ body {
   color: var(--accent-color);
 }
 
+/* Sección Áreas de conocimiento */
+.knowledge-section {
+  padding: 2rem 1.5rem 4rem;
+}
+
+.knowledge-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+
+.section-subtitle {
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  margin-bottom: 2rem;
+  max-width: 650px;
+}
+
+.knowledge-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.25rem;
+}
+
+.knowledge-card {
+  background-color: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1.5rem;
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.knowledge-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-color);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
+}
+
+.knowledge-label {
+  display: block;
+  font-family: var(--font-tech);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent-color);
+  margin-bottom: 0.5rem;
+}
+
+.knowledge-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.6rem;
+  color: var(--text-primary);
+}
+
+.knowledge-card p {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
 /* Ajuste para móviles pequeños */
 @media (max-width: 600px) {
   .nav-links a {
     display: none;
   }
+}
+
+/* Carrusel animado de iconos (Tech Stack) */
+.marquee {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 1rem 0 2rem;
+  margin-bottom: 1.5rem;
+  /* Difuminado suave en los bordes izquierdo y derecho */
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  width: max-content;
+  animation: scroll-marquee 40s linear infinite;
+}
+
+/* Se pausa cuando alguien pasa el ratón por encima */
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-item {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  background-color: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 0.75rem 1.25rem;
+  font-family: var(--font-tech);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.marquee-item:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-color);
+}
+
+.marquee-item i {
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+/* En modo oscuro los iconos monocromos (Unity, Unreal, GitHub, Linux) se ven en blanco */
+body.dark-mode .marquee-item i:not(.colored) {
+  color: var(--text-primary);
+}
+
+@keyframes scroll-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Respeta la preferencia de usuarios con movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: auto;
+    justify-content: center;
+  }
+}
+
+/* Barra de XP vertical lateral */
+.xp-sidebar {
+  position: fixed;
+  left: 1.25rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  z-index: 90;
+  pointer-events: none;
+}
+
+.xp-level {
+  font-family: var(--font-tech);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--badge-text);
+  background-color: var(--badge-bg);
+  border: 1px solid var(--accent-color);
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+  letter-spacing: 0.04em;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.xp-level.level-up {
+  transform: scale(1.2);
+}
+
+.xp-track {
+  width: 6px;
+  height: 220px;
+  background-color: var(--border-color);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.xp-fill {
+  width: 100%;
+  height: 0%;
+  background: linear-gradient(to bottom, var(--accent-color), var(--accent-hover));
+  border-radius: 999px;
+  transition: height 0.1s linear;
+}
+
+.xp-percent {
+  font-family: var(--font-tech);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+/* En pantallas estrechas o móviles se oculta para no tapar el texto */
+@media (max-width: 1150px) {
+  .xp-sidebar {
+    display: none;
+  }
+}
+
+/* Botón flotante de Modo Debug */
+.debug-toggle {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 120;
+  font-family: var(--font-tech);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text-primary);
+  background-color: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 0.5rem 0.85rem;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  transition: transform 0.15s, border-color 0.2s, background-color 0.2s, color 0.2s;
+}
+
+.debug-toggle:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+}
+
+/* Estilo cuando el modo debug está encendido */
+body.debug-mode .debug-toggle {
+  background-color: #10b981;
+  color: #052e16;
+  border-color: #059669;
+}
+
+/* Mini panel HUD (FPS, Mouse, Viewport) */
+.debug-hud {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 4.1rem;
+  z-index: 120;
+  min-width: 195px;
+  background-color: rgba(17, 14, 27, 0.92);
+  color: #34d399;
+  border: 1px solid #10b981;
+  border-radius: 8px;
+  padding: 0.7rem 0.9rem;
+  font-family: var(--font-tech);
+  font-size: 0.75rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  pointer-events: none;
+  backdrop-filter: blur(6px);
+}
+
+.debug-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.15rem 0;
+}
+
+.debug-row span {
+  color: #a7f3d0;
+  opacity: 0.85;
+}
+
+.debug-row strong {
+  color: #ffffff;
+}
+
+/* Bounding boxes / Wireframe (usa outline para no desplazar nada) */
+body.debug-mode section {
+  outline: 1px dashed rgba(16, 185, 129, 0.75);
+  outline-offset: -1px;
+}
+
+body.debug-mode .card,
+body.debug-mode .knowledge-card,
+body.debug-mode .stack-card,
+body.debug-mode .marquee-item {
+  outline: 1px solid rgba(56, 189, 248, 0.8);
+}
+
+body.debug-mode .card-image,
+body.debug-mode img {
+  outline: 1px dashed rgba(244, 63, 94, 0.8);
+}
+
+body.debug-mode a.btn,
+body.debug-mode .scroll-btn,
+body.debug-mode .pill,
+body.debug-mode .tags span {
+  outline: 1px solid rgba(250, 204, 21, 0.75);
+}
+
+body.debug-mode .navbar {
+  outline: 1px dashed rgba(168, 85, 247, 0.85);
+}
+
+/* Burbuja de diálogo estilo RPG */
+.rpg-tooltip {
+  position: fixed;
+  z-index: 150;
+  max-width: 280px;
+  background-color: var(--surface-color);
+  color: var(--text-primary);
+  border: 2px solid var(--accent-color);
+  border-radius: 10px;
+  padding: 0.7rem 0.9rem;
+  font-family: var(--font-tech);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2), 4px 4px 0 var(--accent-color);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.rpg-tooltip.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.rpg-tooltip-title {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-color);
+  margin-bottom: 0.3rem;
+}
+
+.rpg-tooltip-text {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+/* Cursor parpadeante de diálogo */
+.rpg-cursor {
+  display: inline-block;
+  margin-left: 2px;
+  color: var(--accent-color);
+  animation: rpg-blink 0.8s steps(1) infinite;
+}
+
+@keyframes rpg-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Indica visualmente que un elemento con tooltip se puede inspeccionar */
+[data-tooltip] {
+  cursor: help;
 }
