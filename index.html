@@ -3,16 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portafolio de Paula Sierra Luque: desarrolladora de software y videojuegos (UCM). Proyectos en C++, OpenGL, Unity, VR y herramientas de pipeline.">
   <title>Portafolio | Paula Sierra</title>
-  <!-- Fuentes -->
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Inter:wght@400;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <!-- Favicon SVG ligero alineado con la paleta -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238c635f'/%3E%3Ctext x='50%25' y='55%25' font-family='monospace' font-size='34' font-weight='700' fill='%23faf7f6' text-anchor='middle' dominant-baseline='middle'%3EP%3C/text%3E%3C/svg%3E">
+  <!-- Fuentes (cargando Plus Jakarta Sans, Fraunces y JetBrains Mono) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
   <!-- Iconos de tecnologías (Devicon) -->
-  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- Barra lateral de XP -->
+  <!-- Barra lateral de XP (visible en pantallas anchas) -->
   <aside class="xp-sidebar" aria-hidden="true">
     <span class="xp-level" id="xp-level">LVL 1</span>
     <div class="xp-track">
@@ -24,262 +29,483 @@
   <header class="navbar">
     <div class="container nav-content">
       <a href="#" class="logo">Paula<span>.gamedev</span></a>
-      <nav class="nav-links">
+
+      <nav class="nav-links" id="nav-links" aria-label="Navegación principal">
         <a href="#sobre-mi">Sobre mí</a>
         <a href="#proyectos">Proyectos</a>
-        <a href="#conocimientos">Áreas</a>
+        <a href="#conocimientos">Carrera</a>
+        <a href="#experiencia">Experiencia</a>
         <a href="#stack">Tech Stack</a>
         <a href="#contacto">Contacto</a>
-        <button id="theme-toggle" aria-label="Cambiar tema">🌙</button>
       </nav>
+
+      <div class="nav-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Activar modo oscuro" aria-pressed="false">🌙</button>
+        <button id="nav-toggle" class="icon-btn nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links">☰</button>
+      </div>
     </div>
   </header>
 
   <main>
-    <!-- Sección Principal -->
-    <section id="sobre-mi" class="hero container">
-      <span class="badge">Buscando prácticas</span>
-      <h1>Hola, soy <span class="highlight">Paula</span>.<br>Desarrolladora software.</h1>
-      <p class="subtitle">
-        Desde pequeña no me podía separar del ordenador, y hoy, puedo decir que estoy acabando Desarrollo de Videojuegos en la UCM.
-      </p>
-      <p class="subtitle">
-        Me especializo en C++, C# y Unity, y tengo muchísimas ganas de empezar mi etapa laboral. ¡Echa un vistazo y ya me dices! ;)
-      </p>
-      <div class="hero-buttons">
-        <a href="#proyectos" class="btn btn-primary">Ver proyectos</a>
-        <a href="CV_Paula_Sierra.pdf" target="_blank" download class="btn btn-secondary">Descargar CV</a>
-        <a href="https://github.com/pokoli0" target="_blank" class="btn btn-secondary">GitHub</a>
+    <!-- Sección Principal / Sobre mí -->
+    <section id="sobre-mi" class="hero container" aria-labelledby="hero-title">
+      <div class="hero-grid">
+        <div class="hero-text">
+          <span class="badge">Buscando prácticas · 2027</span>
+          <h1 id="hero-title">Hola, soy <span class="highlight">Paula</span>.<br>Desarrolladora de Software y Videojuegos.</h1>
+          <p class="subtitle">
+            Termino el Grado en Desarrollo de Videojuegos en la UCM y disfruto construyendo sistemas desde cero: desde motores gráficos en C++ hasta herramientas de pipeline y experiencias interactivas en Unity.
+          </p>
+          <p class="subtitle">
+            Me enfoco en arquitectura de software, rendimiento en tiempo real y trabajo en equipo. Con interés en ciberseguridad, IA y realidad virtual, busco mi primera oportunidad para aportar y seguir creciendo.
+          </p>
+          <div class="hero-buttons">
+            <a href="#proyectos" class="btn btn-primary">Ver proyectos</a>
+            <a href="cv%201226_es.pdf" target="_blank" rel="noopener noreferrer" download="CV_Paula_Sierra.pdf" class="btn btn-secondary">Descargar CV</a>
+            <a href="https://github.com/pokoli0" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub</a>
+          </div>
+        </div>
+
+        <div class="hero-photo">
+          <img src="img/paula.jpeg" alt="Retrato de Paula Sierra">
+        </div>
       </div>
     </section>
 
     <!-- Sección de Proyectos -->
-    <section id="proyectos" class="projects container">
-      <div class="projects-header">
-        <h2 class="section-title">Mis proyectos</h2>
-        <div class="scroll-controls">
-          <button id="scroll-left" class="scroll-btn" aria-label="Anterior">◀</button>
-          <button id="scroll-right" class="scroll-btn" aria-label="Siguiente">▶</button>
-        </div>
-      </div>
-      
-      <div class="grid-proyectos" id="projects-carousel">
-        <!-- Proyecto 1: Mayo 2026 -->
-        <article class="card">
+    <section id="proyectos" class="projects container" aria-labelledby="projects-title">
+      <h2 id="projects-title" class="section-title">Proyectos destacados</h2>
+      <p class="section-subtitle">
+        Los tres proyectos en los que más profundidad técnica he puesto: herramientas de pipeline, arquitectura de motor 3D y desarrollo en C++ puro.
+      </p>
+
+      <!-- Destacados (siempre visibles arriba) -->
+      <div class="featured-grid">
+        <!-- Destacado 1: Andy Validator -->
+        <article class="card featured-card">
           <div class="card-image">
-            <img src="img/andyvalidator.png" alt="Captura de Andy Validator">
+            <img src="img/andyvalidator.png" alt="Captura de Andy Validator" loading="lazy" decoding="async">
           </div>
           <div class="card-body">
-            <div class="card-header">
+            <div class="card-meta">
               <span class="project-date">Mayo 2026</span>
-              <h3>Andy Validator</h3>
-              <div class="tags">
-                <span>C++</span>
-                <span>OpenGL</span>
-              </div>
+              <span class="project-pill">Destacado</span>
             </div>
-            <p>Software de validación automática de modelos 3D (.FBX) orientado a pipelines de desarrollo de videojuegos.</p>
+            <h3>Andy Validator</h3>
+            <div class="tags">
+              <span>C++</span>
+              <span>OpenGL</span>
+              <span>FBX SDK</span>
+              <span>Multihilo</span>
+              <span>Dear ImGui</span>
+              <span>GLFW</span>
+            </div>
+            <p>
+              Herramienta de validación automática de modelos 3D (.FBX) para pipelines de videojuegos. Arquitectura modular con procesamiento multihilo y visor 3D en tiempo real.
+            </p>
           </div>
           <div class="card-links">
-            <a href="https://github.com/itsJ1mbo/Andy-Validator" target="_blank">Código ↗</a>
+            <a href="https://github.com/itsJ1mbo/Andy-Validator" target="_blank" rel="noopener noreferrer">Código ↗</a>
           </div>
         </article>
 
-        <!-- Proyecto 2: Enero 2026 -->
-        <article class="card">
+        <!-- Destacado 2: Andy Engine -->
+        <article class="card featured-card">
           <div class="card-image">
-            <img src="img/candelabros.png" alt="Captura de Candela Bros">
+            <img src="img/andygolf.png" alt="Captura de Andy Golf en Andy Engine" loading="lazy" decoding="async">
           </div>
           <div class="card-body">
-            <div class="card-header">
+            <div class="card-meta">
+              <span class="project-date">Junio 2025</span>
+              <span class="project-pill">Destacado</span>
+            </div>
+            <h3>Andy Engine</h3>
+            <div class="tags">
+              <span>C++</span>
+              <span>Ogre 3D</span>
+              <span>NVIDIA PhysX</span>
+              <span>FMOD</span>
+              <span>SDL3</span>
+            </div>
+            <p>
+              Arquitectura de motor de videojuegos 3D desde cero dentro de un equipo de 11 personas, integrando render, física y audio. Incluye los juegos <em>Andy Golf</em> y <em>Andy Jump</em>.
+              <!-- Opcional: añade aquí una frase con el módulo exacto que programaste tú -->
+            </p>
+          </div>
+          <div class="card-links">
+            <a href="https://proyecto3-fdi-ucm.github.io/2425-Grupo01-AndyEngine/" target="_blank" rel="noopener noreferrer">Documentación ↗</a>
+            <a href="https://www.youtube.com/watch?v=wZjFnAmZcPw" target="_blank" rel="noopener noreferrer">Andy Golf ↗</a>
+          </div>
+        </article>
+
+        <!-- Destacado 3: Höllen Haus -->
+        <article class="card featured-card">
+          <div class="card-image">
+            <img src="img/hollenhaus.png" alt="Captura de Höllen Haus" loading="lazy" decoding="async">
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="project-date">Mayo 2024</span>
+              <span class="project-pill">Destacado</span>
+            </div>
+            <h3>Höllen Haus</h3>
+            <div class="tags">
+              <span>C++</span>
+              <span>SDL</span>
+            </div>
+            <p>
+              Videojuego 2D creado desde cero sin motor comercial. Programadora de mecánicas y sistemas, gestionando renderizado, controles y lógica directamente con SDL.
+            </p>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com/UCM-FDI-DISIA/LoreIpsum/tree/main" target="_blank" rel="noopener noreferrer">Código ↗</a>
+            <a href="https://ucm-fdi-disia.github.io/LoreIpsum/" target="_blank" rel="noopener noreferrer">Página web ↗</a>
+          </div>
+        </article>
+      </div>
+
+      <!-- Subsección: Otros proyectos en orden cronológico (más reciente primero) -->
+      <div class="subsection-header">
+        <h3 class="subsection-title">Otros proyectos</h3>
+        <span class="subsection-note">Orden cronológico · más reciente primero</span>
+      </div>
+
+      <div class="others-grid">
+        <!-- TFG (En curso) -->
+        <article class="card card-wip">
+          <div class="card-image">
+            <!-- Sustituye img/tfg.png por una captura o portada cuando la tengas -->
+            <!-- <img src="img/tfg.png" alt="Trabajo de Fin de Grado en desarrollo" loading="lazy" decoding="async"> -->
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="project-date">2026 – 2027</span>
+              <span class="project-pill pill-wip">En curso</span>
+            </div>
+            <h3>TFG · <!-- Añade aquí el título definitivo -->Proyecto en curso</h3>
+            <div class="tags">
+              <span>Phaser</span>
+              <span>JavaScript</span>
+              <span>HTML5 Canvas</span>
+            </div>
+            <p>
+              Trabajo de Fin de Grado en desarrollo dentro del Grado en Desarrollo de Videojuegos (UCM), construido con el framework Phaser.
+              <!-- Añade aquí una línea describiendo la mecánica o enfoque técnico -->
+            </p>
+          </div>
+          <div class="card-links">
+            <span class="link-muted">Próximamente: repositorio y demo</span>
+          </div>
+        </article>
+
+        <!-- Enero 2026 -->
+        <article class="card">
+          <div class="card-image">
+            <img src="img/candelabros.png" alt="Captura de Candela Bros" loading="lazy" decoding="async">
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
               <span class="project-date">Enero 2026</span>
-              <h3>Candela Bros</h3>
-              <div class="tags">
-                <span>Unity</span>
-                <span>C#</span>
-              </div>
+            </div>
+            <h3>Candela Bros</h3>
+            <div class="tags">
+              <span>Unity</span>
+              <span>C#</span>
             </div>
             <p>Videojuego cooperativo de aventuras y puzles desarrollado en 48 horas con el equipo Nekomandy para la Global Game Jam 2026.</p>
           </div>
           <div class="card-links">
-            <a href="https://jesuggc.itch.io/candela-bros" target="_blank">Itch.io ↗</a>
+            <a href="https://jesuggc.itch.io/candela-bros" target="_blank" rel="noopener noreferrer">Itch.io ↗</a>
           </div>
         </article>
 
-        <!-- Proyecto 3: Junio 2025 -->
+        <!-- Mayo 2025 -->
         <article class="card">
           <div class="card-image">
-            <img src="img/andygolf.png" alt="Captura de Andy Golf">
+            <img src="img/bowlingVR.png" alt="Captura de Bowling VR" loading="lazy" decoding="async">
           </div>
           <div class="card-body">
-            <div class="card-header">
-              <span class="project-date">Junio 2025</span>
-              <h3>Andy Engine</h3>
-              <div class="tags">
-                <span>C++</span>
-                <span>NVIDIA PhysX</span>
-                <span>Ogre 3D</span>
-                <span>SDL3</span>
-                <span>FMOD</span>
-              </div>
-            </div>
-            <p>Desarrollo de la arquitectura de un motor de videojuegos 3D desde cero en C++ dentro de un equipo de 11 desarrolladores. Junto con los videojuegos: Andy Golf y Andy Jump.</p>
-          </div>
-          <div class="card-links">
-            <a href="https://proyecto3-fdi-ucm.github.io/2425-Grupo01-AndyEngine/" target="_blank">Documentación ↗</a>
-            <a href="https://www.youtube.com/watch?v=wZjFnAmZcPw" target="_blank">Andy Golf ↗</a>
-          </div>
-        </article>
-
-        <!-- Proyecto 4: Mayo 2025 -->
-        <article class="card">
-          <div class="card-image">
-            <img src="img/bowlingVR.png" alt="Captura de Bowling VR">
-          </div>
-          <div class="card-body">
-            <div class="card-header">
+            <div class="card-meta">
               <span class="project-date">Mayo 2025</span>
-              <h3>Bowling VR</h3>
-              <div class="tags">
-                <span>Unity VR</span>
-                <span>C#</span>
-                <span>XR Interaction Toolkit</span>
-                <span>Meta Quest 2</span>
-              </div>
             </div>
-            <p>Videojuego en realidad virtual, para Meta Quest 2.</p>
+            <h3>Bowling VR</h3>
+            <div class="tags">
+              <span>Unity VR</span>
+              <span>C#</span>
+              <span>XR Interaction Toolkit</span>
+              <span>Meta Quest 2</span>
+            </div>
+            <p>Videojuego de bolos en realidad virtual desarrollado en Unity para Meta Quest 2 utilizando XR Interaction Toolkit.</p>
           </div>
           <div class="card-links">
-            <a href="docs/Memoria - Bowling Chamartin.pdf" target="_blank">Memoria ↗</a>
+            <a href="docs/Memoria%20-%20Bowling%20Chamartin.pdf" target="_blank" rel="noopener noreferrer">Memoria ↗</a>
           </div>
         </article>
 
-        <!-- Proyecto 5: Enero 2025 -->
+        <!-- Enero 2025 -->
         <article class="card">
           <div class="card-image">
-            <img src="img/technopoopy.png" alt="Captura de TechnoPoopy">
+            <img src="img/technopoopy.png" alt="Captura de Techno Poopy" loading="lazy" decoding="async">
           </div>
           <div class="card-body">
-            <div class="card-header">
+            <div class="card-meta">
               <span class="project-date">Enero 2025</span>
-              <h3>Techno Poopy</h3>
-              <div class="tags">
-                <span>Unity</span>
-                <span>C#</span>
-              </div>
+              <span class="project-pill pill-award">Finalista GGJ 2025</span>
             </div>
-            <p>Shooter de acción y supervivencia en primera persona (3D), para la Global Game Jam 2025. El proyecto fue seleccionado como Finalista de la edición.</p>
+            <h3>Techno Poopy</h3>
+            <div class="tags">
+              <span>Unity</span>
+              <span>C#</span>
+              <span>FMOD</span>
+            </div>
+            <p>Shooter de acción y supervivencia en primera persona (3D) desarrollado para la Global Game Jam 2025. Seleccionado como Finalista de la edición.</p>
           </div>
           <div class="card-links">
-            <a href="https://danzhu26.itch.io/techno-poopy" target="_blank">Itch.io ↗</a>
+            <a href="https://danzhu26.itch.io/techno-poopy" target="_blank" rel="noopener noreferrer">Itch.io ↗</a>
           </div>
         </article>
 
-        <!-- Proyecto 6: Mayo 2024 -->
+        <!-- Marzo 2024 -->
         <article class="card">
           <div class="card-image">
-            <img src="img/hollenhaus.png" alt="Captura de Hollen Haus">
+            <img src="img/throughtheecho.png" alt="Captura de Through the Echo" loading="lazy" decoding="async">
           </div>
           <div class="card-body">
-            <div class="card-header">
-              <span class="project-date">Mayo 2024</span>
-              <h3>Höllen Haus</h3>
-              <div class="tags">
-                <span>C++</span>
-                <span>SDL</span>
-              </div>
-            </div>
-            <p>Videojuego 2D creado desde cero sin motor comercial, gestionando renderizado, controles y lógica en C++ puro.</p>
-          </div>
-          <div class="card-links">
-            <a href="https://github.com/UCM-FDI-DISIA/LoreIpsum/tree/main" target="_blank">Código ↗</a>
-            <a href="https://ucm-fdi-disia.github.io/LoreIpsum/" target="_blank">Página web ↗</a>
-          </div>
-        </article>
-
-        <!-- Proyecto 7: Marzo 2024 -->
-        <article class="card">
-          <div class="card-image">
-            <img src="img/throughtheecho.png" alt="Captura de Through the Echo">
-          </div>
-          <div class="card-body">
-            <div class="card-header">
+            <div class="card-meta">
               <span class="project-date">Marzo 2024</span>
-              <h3>Through the Echo</h3>
-              <div class="tags">
-                <span>Unity</span>
-                <span>C#</span>
-              </div>
             </div>
-            <p>Videojuego narrativo y psicológico en primera persona, desarrollado durante la ComJamOn 2024 en un equipo de 4 personas.</p>
+            <h3>Through the Echo</h3>
+            <div class="tags">
+              <span>Unity</span>
+              <span>C#</span>
+            </div>
+            <p>Videojuego narrativo y psicológico en primera persona desarrollado durante la ComJamOn 2024 en un equipo de 4 personas.</p>
           </div>
           <div class="card-links">
-            <a href="https://jesuggc.itch.io/throughtheecho" target="_blank">Itch.io ↗</a>
+            <a href="https://jesuggc.itch.io/throughtheecho" target="_blank" rel="noopener noreferrer">Itch.io ↗</a>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- NUEVA SECCIÓN: Áreas de conocimiento en tarjetas -->
-    <section id="conocimientos" class="knowledge-section container">
-      <h2 class="section-title">Qué he trabajado en la carrera</h2>
-      <p class="section-subtitle">Resumen de las áreas técnicas vistas en el Grado en Desarrollo de Videojuegos (UCM) y optativas.</p>
+    <!-- Sección Carrera: Librito interactivo -->
+    <section id="conocimientos" class="knowledge-section container" aria-labelledby="knowledge-title">
+      <h2 id="knowledge-title" class="section-title">Qué he trabajado en la carrera</h2>
+      <p class="section-subtitle">
+        Un pequeño cuaderno interactivo con las áreas técnicas del Grado en Desarrollo de Videojuegos (UCM) y optativas. Haz clic en las páginas o usa los botones para pasarlas.
+      </p>
 
-      <div class="knowledge-grid">
-        <article class="knowledge-card">
-          <span class="knowledge-label">01 // Motores</span>
-          <h3>Arquitectura y Patrones</h3>
-          <p>POO avanzada en C++, arquitecturas basadas en componentes y eventos, patrones de diseño, gestión de escenas y bucle principal.</p>
+      <div class="book-wrapper">
+        <div class="book-scene" id="book-scene">
+          <div class="book" id="study-book" tabindex="0" aria-label="Cuaderno interactivo de asignaturas y áreas técnicas. Usa las flechas izquierda y derecha para pasar de página.">
+
+            <!-- Hoja 0: Portada | Pág. 01 -->
+            <div class="book-sheet" data-sheet="0">
+              <div class="book-page book-page-front book-cover" data-page="0">
+                <div class="book-cover-frame">
+                  <div class="book-cover-photo">
+                    <!-- Sustituye img/orla.jpg por tu foto de la orla -->
+                    <img src="img/orla.jpg" alt="Foto de la orla de Paula Sierra en la UCM" loading="lazy" decoding="async">
+                  </div>
+                  <span class="book-cover-kicker">Universidad Complutense de Madrid</span>
+                  <h3 class="book-cover-title">Grado en Desarrollo de Videojuegos</h3>
+                  <p class="book-cover-years">2022 – 2027</p>
+                  <button type="button" class="btn btn-primary book-open-btn" id="book-open">Abrir →</button>
+                </div>
+              </div>
+
+              <article class="book-page book-page-back" data-page="1">
+                <div class="book-page-inner">
+                  <span class="knowledge-label">01 // Motores</span>
+                  <h3>Arquitectura y Patrones</h3>
+                  <p>POO avanzada en C++, arquitecturas basadas en componentes y eventos, patrones de diseño, gestión de escenas y bucle principal.</p>
+                </div>
+                <span class="book-page-num">01 / 08</span>
+              </article>
+            </div>
+
+            <!-- Hoja 1: Pág. 02 | Pág. 03 -->
+            <div class="book-sheet" data-sheet="1">
+              <article class="book-page book-page-front" data-page="2">
+                <div class="book-page-inner">
+                  <span class="knowledge-label">02 // Gráficos</span>
+                  <h3>Render y Shaders</h3>
+                  <p>Pipeline gráfico en OpenGL, shaders de vértices y fragmentos en GLSL, grafo de escena, estructuras espaciales, iluminación y texturizado.</p>
+                </div>
+                <span class="book-page-num">02 / 08</span>
+              </article>
+
+              <article class="book-page book-page-back" data-page="3">
+                <div class="book-page-inner">
+                  <span class="knowledge-label">03 // Física</span>
+                  <h3>Simulación Física</h3>
+                  <p>Sistemas de partículas, sólido rígido (6 DOF), detección y respuesta a colisiones, integración numérica, ragdolls y telas/fluidos.</p>
+                </div>
+                <span class="book-page-num">03 / 08</span>
+              </article>
+            </div>
+
+            <!-- Hoja 2: Pág. 04 | Pág. 05 -->
+            <div class="book-sheet" data-sheet="2">
+              <article class="book-page book-page-front" data-page="4">
+                <div class="book-page-inner">
+                  <span class="knowledge-label">04 // IA y Datos</span>
+                  <h3>IA y Machine Learning</h3>
+                  <p>Pathfinding (A*), máquinas de estados, árboles de comportamiento, steering, flocking y modelos de ML (regresión, redes neuronales, SVM).</p>
+                </div>
+                <span class="book-page-num">04 / 08</span>
+              </article>
+
+              <article class="book-page book-page-back" data-page="5">
+                <div class="book-page-inner">
+                  <span class="knowledge-label">05 // Sistemas</span>
+                  <h3>Redes y Ciberseguridad</h3>
+                  <p>Sockets Berkeley (TCP/UDP), arquitecturas cliente-servidor y P2P, serialización, análisis de tráfico con Wireshark y bases de seguridad.</p>
+                </div>
+                <span class="book-page-num">05 / 08</span>
+              </article>
+            </div>
+
+            <!-- Hoja 3: Pág. 06 | Pág. 07 -->
+            <div class="book-sheet" data-sheet="3">
+              <article class="book-page book-page-front" data-page="6">
+                <div class="book-page-inner">
+                  <span class="knowledge-label">06 // Bajo Nivel</span>
+                  <h3>SO, Concurrencia y Consolas</h3>
+                  <p>Multihilo con POSIX Threads, sincronización, jerarquía de memoria/caché, ensamblador ARM, scripting Bash y desarrollo en consola (PS5).</p>
+                </div>
+                <span class="book-page-num">06 / 08</span>
+              </article>
+
+              <article class="book-page book-page-back" data-page="7">
+                <div class="book-page-inner">
+                  <span class="knowledge-label">07 // XR y Móviles</span>
+                  <h3>VR / AR y Android</h3>
+                  <p>Prototipado interactivo en realidad virtual y aumentada (Meta Quest 2, Vuforia SDK), sensores móviles y desarrollo nativo con SDK/NDK y JNI.</p>
+                </div>
+                <span class="book-page-num">07 / 08</span>
+              </article>
+            </div>
+
+            <!-- Hoja 4: Pág. 08 | Contraportada -->
+            <div class="book-sheet" data-sheet="4">
+              <article class="book-page book-page-front" data-page="8">
+                <div class="book-page-inner">
+                  <span class="knowledge-label">08 // Producción</span>
+                  <h3>Algoritmia, Audio y QA</h3>
+                  <p>Estructuras de datos y complejidad, espacialización de audio 3D, metodologías ágiles (Scrum), UI/UX, accesibilidad, testing y analíticas.</p>
+                </div>
+                <span class="book-page-num">08 / 08</span>
+              </article>
+
+              <div class="book-page book-page-back book-back-cover" data-page="9">
+                <div class="book-back-content">
+                  <span class="book-cover-kicker">Formación previa</span>
+                  <h3>Base científica y técnica</h3>
+                  <ul class="book-mini-list">
+                    <li><strong>UCM (previsto sept. 2027)</strong><br>Grado en Desarrollo de Videojuegos</li>
+                    <li><strong>UPM (2020 – 2022)</strong><br>Grado en Ingeniería Informática (no finalizado)</li>
+                    <li><strong>IES Francisco Umbral (2020)</strong><br>Bachillerato de Excelencia Científico-Tecnológico</li>
+                  </ul>
+                  <button type="button" class="btn btn-secondary book-restart-btn" id="book-reset-back">↺ Volver a la portada</button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="book-controls" aria-label="Controles del cuaderno">
+          <button type="button" class="btn btn-secondary book-ctrl-btn" id="book-prev" disabled>← Anterior</button>
+          <span class="book-status" id="book-status" aria-live="polite">Portada</span>
+          <button type="button" class="btn btn-primary book-ctrl-btn" id="book-next">Siguiente →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Nueva Sección: Experiencia laboral y Soft Skills -->
+    <section id="experiencia" class="experience-section container" aria-labelledby="experience-title">
+      <h2 id="experience-title" class="section-title">Experiencia y soft skills</h2>
+      <p class="section-subtitle">
+        Más allá del código, el deporte y los eventos internacionales me han enseñado a decidir rápido, mantener la calma y coordinar personas bajo presión.
+      </p>
+
+      <div class="experience-grid">
+        <!-- Experiencia 1: Arbitraje -->
+        <article class="experience-card">
+          <div class="experience-photo">
+            <!-- Sustituye img/arbitro.jpg por tu foto arbitrando -->
+            <img src="img/arbitro.jpg" alt="Paula Sierra arbitrando un partido de voleibol" loading="lazy" decoding="async">
+          </div>
+          <div class="experience-body">
+            <span class="project-date">Septiembre 2023 – Actualidad</span>
+            <h3>Árbitro de voleibol</h3>
+            <p class="experience-org">Federación de Madrid Voleibol</p>
+            <p>
+              Toma de decisiones críticas en tiempo real y aplicación objetiva del reglamento durante el partido. Gestión serena de conflictos y comunicación directa con jugadores, entrenadores y mesa en situaciones de alta tensión.
+              <!-- Opcional: añade categorías o tipo de competiciones que arbitras -->
+            </p>
+            <div class="tags">
+              <span>Decisiones bajo presión</span>
+              <span>Resolución de conflictos</span>
+              <span>Comunicación asertiva</span>
+            </div>
+          </div>
         </article>
 
-        <article class="knowledge-card">
-          <span class="knowledge-label">02 // Gráficos</span>
-          <h3>Render y Shaders</h3>
-          <p>Pipeline gráfico en OpenGL, shaders de vértices y fragmentos en GLSL, grafo de escena, estructuras espaciales, iluminación y texturizado.</p>
+        <!-- Experiencia 2: Kaptiva Sports -->
+        <article class="experience-card">
+          <div class="experience-photo">
+            <!-- Sustituye img/kaptiva.jpg por tu foto en Kaptiva Sports -->
+            <img src="img/kaptiva.JPG" alt="Paula Sierra trabajando como Team Leader en Kaptiva Sports" loading="lazy" decoding="async">
+          </div>
+          <div class="experience-body">
+            <span class="project-date">Octubre 2025</span>
+            <h3>Team Leader</h3>
+            <p class="experience-org">Kaptiva Sports</p>
+            <p>
+              Liderazgo y acompañamiento de grupos de atletas internacionales en eventos de alta competición. Coordinación diaria de horarios, logística y convivencia trabajando en inglés en entornos multiculturales.
+              <!-- Opcional: añade el evento concreto si quieres destacarlo -->
+            </p>
+            <div class="tags">
+              <span>Liderazgo</span>
+              <span>Trabajo en equipo</span>
+              <span>Inglés (B2)</span>
+              <span>Adaptabilidad</span>
+            </div>
+          </div>
         </article>
+      </div>
 
-        <article class="knowledge-card">
-          <span class="knowledge-label">03 // Física</span>
-          <h3>Simulación Física</h3>
-          <p>Sistemas de partículas, sólido rígido (6 DOF), detección y respuesta a colisiones, integración numérica, ragdolls y telas/fluidos.</p>
-        </article>
+      <!-- Bloque resumen de soft skills e idiomas -->
+      <div class="soft-skills-box">
+        <div class="soft-skills-col">
+          <h3>Cómo trabajo en equipo</h3>
+          <div class="stack-pills">
+            <span class="pill highlight-pill">Toma de decisiones</span>
+            <span class="pill highlight-pill">Liderazgo</span>
+            <span class="pill">Comunicación clara</span>
+            <span class="pill">Resolución de conflictos</span>
+            <span class="pill">Trabajo bajo plazos</span>
+            <span class="pill">Equipos multidisciplinares</span>
+            <span class="pill">Aprendizaje rápido</span>
+          </div>
+        </div>
 
-        <article class="knowledge-card">
-          <span class="knowledge-label">04 // IA y Datos</span>
-          <h3>IA y Machine Learning</h3>
-          <p>Pathfinding (A*), máquinas de estados, árboles de comportamiento, steering, flocking y modelos de ML (regresión, redes neuronales, SVM).</p>
-        </article>
-
-        <article class="knowledge-card">
-          <span class="knowledge-label">05 // Sistemas</span>
-          <h3>Redes y Ciberseguridad</h3>
-          <p>Sockets Berkeley (TCP/UDP), arquitecturas cliente-servidor y P2P, serialización, análisis de tráfico con Wireshark y bases de seguridad.</p>
-        </article>
-
-        <article class="knowledge-card">
-          <span class="knowledge-label">06 // Bajo Nivel</span>
-          <h3>SO, Concurrencia y Consolas</h3>
-          <p>Multihilo con POSIX Threads, sincronización, jerarquía de memoria/caché, ensamblador ARM, scripting Bash y desarrollo en consola (PS5).</p>
-        </article>
-
-        <article class="knowledge-card">
-          <span class="knowledge-label">07 // XR y Móviles</span>
-          <h3>VR / AR y Android</h3>
-          <p>Prototipado interactivo en realidad virtual y aumentada (Meta Quest 2, Vuforia SDK), sensores móviles y desarrollo nativo con SDK/NDK y JNI.</p>
-        </article>
-
-        <article class="knowledge-card">
-          <span class="knowledge-label">08 // Producción</span>
-          <h3>Algoritmia, Audio y QA</h3>
-          <p>Estructuras de datos y complejidad, espacialización de audio 3D, metodologías ágiles (Scrum), UI/UX, accesibilidad, testing y analíticas.</p>
-        </article>
+        <div class="soft-skills-col soft-skills-langs">
+          <h3>Idiomas</h3>
+          <ul class="lang-list">
+            <li><span>Español</span><strong>Nativo</strong></li>
+            <li><span>Inglés</span><strong>Alto (B2)</strong></li>
+          </ul>
+        </div>
       </div>
     </section>
 
     <!-- Sección de Tech Stack -->
-    <section id="stack" class="stack-section container">
-      <h2 class="section-title">Tech Stack</h2>
-      <!-- Carrusel animado infinito -->
+    <section id="stack" class="stack-section container" aria-labelledby="stack-title">
+      <h2 id="stack-title" class="section-title">Tech Stack</h2>
+
       <div class="marquee" aria-label="Iconos de tecnologías">
         <div class="marquee-track">
           <!-- Vuelta 1 -->
@@ -302,7 +528,7 @@
           <div class="marquee-item"><i class="devicon-linux-plain"></i><span>Linux</span></div>
           <div class="marquee-item"><i class="devicon-blender-original colored"></i><span>Blender</span></div>
 
-          <!-- Vuelta 2 (duplicada para efecto infinito) -->
+          <!-- Vuelta 2 (duplicada para bucle infinito) -->
           <div class="marquee-item" aria-hidden="true"><i class="devicon-cplusplus-plain colored"></i><span>C++</span></div>
           <div class="marquee-item" aria-hidden="true"><i class="devicon-csharp-plain colored"></i><span>C#</span></div>
           <div class="marquee-item" aria-hidden="true"><i class="devicon-unity-plain"></i><span>Unity</span></div>
@@ -323,19 +549,19 @@
           <div class="marquee-item" aria-hidden="true"><i class="devicon-blender-original colored"></i><span>Blender</span></div>
         </div>
       </div>
+
       <div class="stack-grid">
-        <!-- Categoría 1 -->
         <div class="stack-card">
           <h3>Lenguajes y Motores</h3>
           <div class="stack-pills">
-            <span class="pill highlight-pill" data-tooltip="Mi lenguaje principal. Con el que he montado desde mi motor 3D hasta herramientas de pipeline.">C++</span>
-            <span class="pill highlight-pill" data-tooltip="Lo he usado muchísimo en Unity, jams y proyectos rápidos. Me siento súper cómoda aquí.">C#</span>
-            <span class="pill highlight-pill" data-tooltip="El motor que más he exprimido en la carrera, tanto en 2D, 3D como en VR.">Unity 3D/2D</span>
+            <span class="pill highlight-pill" tabindex="0" data-tooltip="Mi lenguaje principal. Con el que he montado desde mi motor 3D hasta herramientas de pipeline.">C++</span>
+            <span class="pill highlight-pill" tabindex="0" data-tooltip="Lo he usado muchísimo en Unity, jams y proyectos rápidos. Me siento súper cómoda aquí.">C#</span>
+            <span class="pill highlight-pill" tabindex="0" data-tooltip="El motor que más he exprimido en la carrera, tanto en 2D, 3D como en VR.">Unity 3D/2D</span>
             <span class="pill">C</span>
-            <span class="pill" data-tooltip="El primer lenguaje que aprendí.">Java</span>
+            <span class="pill" tabindex="0" data-tooltip="El primer lenguaje que aprendí.">Java</span>
             <span class="pill">Python</span>
             <span class="pill">JavaScript</span>
-            <span class="pill" data-tooltip="Mi primer juego en C++ puro sin motor comercial (Höllen Haus).">GLSL</span>
+            <span class="pill" tabindex="0" data-tooltip="Shaders de vértices y fragmentos para prácticas de gráficos en tiempo real con OpenGL.">GLSL</span>
             <span class="pill">Unreal Engine 5</span>
             <span class="pill">HTML5 / CSS</span>
             <span class="pill">Bash</span>
@@ -343,19 +569,18 @@
           </div>
         </div>
 
-        <!-- Categoría 2 -->
         <div class="stack-card">
           <h3>Librerías, SDKs y APIs</h3>
           <div class="stack-pills">
-            <span class="pill" data-tooltip="Aquí toqué shaders, el pipeline gráfico y lo usé en Andy Validator.">OpenGL</span>
-            <span class="pill" data-tooltip="Lo he integrado en mi motor propio. También he hecho prácticas más pequeñas.">Ogre 3D</span>
-            <span class="pill" data-tooltip="Mi primer juego en C++ puro sin motor comercial (Höllen Haus).">SDL / SDL3</span>
-            <span class="pill" data-tooltip="Lo usé para la física de Andy Engine y los juegos que montamos encima.">NVIDIA PhysX</span>
-            <span class="pill" data-tooltip="Integración de audio en el motor 3D. También mejoramos el sonido de mi videojuego, TechnoPoopy.">FMOD</span>
-            <span class="pill" data-tooltip="Lo he utilizado en Andy Validator.">Autodesk FBX SDK</span>
+            <span class="pill" tabindex="0" data-tooltip="Aquí toqué shaders, el pipeline gráfico y lo usé en Andy Validator.">OpenGL</span>
+            <span class="pill" tabindex="0" data-tooltip="Lo he integrado en mi motor propio. También he hecho prácticas más pequeñas.">Ogre 3D</span>
+            <span class="pill" tabindex="0" data-tooltip="Mi primer juego en C++ puro sin motor comercial (Höllen Haus).">SDL / SDL3</span>
+            <span class="pill" tabindex="0" data-tooltip="Lo usé para la física de Andy Engine y los juegos que montamos encima.">NVIDIA PhysX</span>
+            <span class="pill" tabindex="0" data-tooltip="Integración de audio en el motor 3D. También mejoramos el sonido de Techno Poopy.">FMOD</span>
+            <span class="pill" tabindex="0" data-tooltip="Lo he utilizado en Andy Validator.">Autodesk FBX SDK</span>
             <span class="pill">Dear ImGui</span>
-            <span class="pill" data-tooltip="He hecho juegos en 2D, y estoy haciendo mi TFG con este framework.">Phaser</span>
-            <span class="pill" data-tooltip="Pruebas con realidad aumentada en un juego de móvil.">Vuforia SDK</span>
+            <span class="pill" tabindex="0" data-tooltip="He hecho juegos en 2D y estoy desarrollando mi TFG con este framework.">Phaser</span>
+            <span class="pill" tabindex="0" data-tooltip="Pruebas con realidad aumentada en un juego de móvil.">Vuforia SDK</span>
             <span class="pill">Android SDK / NDK</span>
             <span class="pill">JNI</span>
             <span class="pill">POSIX Threads</span>
@@ -364,19 +589,18 @@
           </div>
         </div>
 
-        <!-- Categoría 3 -->
         <div class="stack-card">
           <h3>Herramientas y Plataformas</h3>
           <div class="stack-pills">
             <span class="pill">Git / GitHub</span>
             <span class="pill">Visual Studio</span>
             <span class="pill">VS Code</span>
-            <span class="pill" data-tooltip="Desarrollo en kit de consola durante 4º de carrera.">PS5</span>
+            <span class="pill" tabindex="0" data-tooltip="Desarrollo en kit de consola durante 4º de carrera.">PS5</span>
             <span class="pill">Meta Quest 2</span>
             <span class="pill">Android Studio</span>
-            <span class="pill" data-tooltip="Programación en C para threads, procesos, y más.">Linux</span>
-            <span class="pill" data-tooltip="Análisis de tráfico y paquetes para la optativa de ciberseguridad.">Wireshark</span>
-            <span class="pill" data-tooltip="Modelos y animaciones 3D, exportados como FBX para algún juego.">Blender</span>
+            <span class="pill" tabindex="0" data-tooltip="Programación en C para threads, procesos y más.">Linux</span>
+            <span class="pill" tabindex="0" data-tooltip="Análisis de tráfico y paquetes para la optativa de ciberseguridad.">Wireshark</span>
+            <span class="pill" tabindex="0" data-tooltip="Modelos y animaciones 3D exportados como FBX para algún juego.">Blender</span>
           </div>
         </div>
       </div>
@@ -389,14 +613,14 @@
       <p>Estoy disponible y con ganas de empezar a aportar.</p>
       <a href="mailto:paulasierraluque@gmail.com" class="btn btn-primary">Envíame un correo</a>
       <div class="social-links">
-        <a href="https://www.linkedin.com/in/paula-sierra-luque/" target="_blank">LinkedIn</a>
-        <a href="https://github.com/pokoli0" target="_blank">GitHub</a>
+        <a href="https://www.linkedin.com/in/paula-sierra-luque/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/pokoli0" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
     </div>
   </footer>
 
-<!-- Botón y panel de Modo Debug -->
-  <button id="debug-toggle" class="debug-toggle" aria-label="Activar modo debug" title="Activar/desactivar modo debug">
+  <!-- Botón y panel de Modo Debug -->
+  <button id="debug-toggle" class="debug-toggle" type="button" aria-label="Activar modo debug" aria-pressed="false" title="Activar o desactivar modo debug">
     &lt;/&gt; DEBUG: OFF
   </button>
 
@@ -406,14 +630,12 @@
     <div class="debug-row"><span>VIEW</span><strong id="debug-viewport">0 × 0</strong></div>
   </div>
 
-
+  <!-- Tooltip estilo diálogo RPG -->
   <div id="rpg-tooltip" class="rpg-tooltip" role="tooltip" hidden aria-hidden="true">
-  <span class="rpg-tooltip-title" id="rpg-tooltip-title"></span>
-  <p class="rpg-tooltip-text"><span id="rpg-tooltip-text"></span><span class="rpg-cursor">▌</span></p>
+    <span class="rpg-tooltip-title" id="rpg-tooltip-title"></span>
+    <p class="rpg-tooltip-text"><span id="rpg-tooltip-text"></span><span class="rpg-cursor" aria-hidden="true">▌</span></p>
   </div>
 
-
   <script src="script.js"></script>
-  
 </body>
 </html>
